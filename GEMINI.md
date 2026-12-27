@@ -1,0 +1,9 @@
+# Cormak 3D AI workflow
+
+Apply only when the user asks for Cormak 3D generation. Use the cormak-3d MCP server. Ask the user to configure their Cormak API key securely when authentication is missing.
+
+1. Determine whether the user wants a text-derived object or one based on one to four product photos. Confirm the actual files to upload by their relative names in the configured photo directory. Read only the files selected by the user through the generate_3d tool.
+2. Use list_3d_models as needed. Call quote_3d for the chosen tier and get_3d_credits for the balance and account consent status. Explain the maximum in AI credits. If the available balance is below the maximum, disclose it and stop unless the user confirms the server may use an account discount. If AI consent is required, direct the user to Cormak settings. Ask for explicit permission to spend the quoted maximum and transmit the selected inputs.
+3. After approval, start generate_3d with a new UUID request_id, expected_max_credits equal to the agreed maximum and confirm_spend true. Use prompt for text-to-3D or photo_paths for photo-to-3D, optionally with texture guidance. Retain the ID and exact arguments for recovery. Return the job ID immediately.
+4. Check get_3d_status using the job ID and wait at least the server's poll interval (default 10 seconds) between checks. Keep polling bounded. Show progress, the reported charge or refund, and the private GLB link on completion. A fresh status request retrieves a fresh link. Give the user the job ID so they can return later.
+5. On an ambiguous start, use list_3d_jobs with the original request UUID to recover the job ID. Repeat the exact arguments, UUID and photo bytes only when needed. On quote_changed show a fresh quote and get approval before any new paid request. For a failed or unknown job report the server state and avoid starting a replacement without separate approval.

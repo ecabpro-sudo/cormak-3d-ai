@@ -1,0 +1,27 @@
+{
+  "name": "cormak-3d-ai",
+  "version": "1.0.0",
+  "description": "Generate and download GLB product models from descriptions or photos with Cormak. Quote credits and track jobs.",
+  "contextFileName": "GEMINI.md",
+  "settings": [
+    {
+      "name": "Cormak API key",
+      "description": "Create a Pro, Business or Elite API key in https://app.cormak.app/api. Stored in the Gemini CLI keychain.",
+      "envVar": "CORMAK_API_KEY",
+      "sensitive": true
+    }
+  ],
+  "mcpServers": {
+    "cormak-3d": {
+      "command": "node",
+      "args": [
+        "${extensionPath}${/}server.mjs"
+      ],
+      "cwd": "${workspacePath}",
+      "env": {
+        "CORMAK_API_KEY": "${CORMAK_API_KEY}",
+        "CORMAK_3D_INPUT_DIR": "${workspacePath}${/}cormak-photos"
+      }
+    }
+  }
+}

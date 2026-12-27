@@ -1,0 +1,35 @@
+{
+  "name": "cormak-3d-ai",
+  "version": "1.0.0",
+  "description": "Generate and download GLB product models from descriptions or photos with Cormak. Quote credits and track jobs.",
+  "keywords": [
+    "ai-3d-generation",
+    "photo-to-3d",
+    "text-to-3d",
+    "glb"
+  ],
+  "author": {
+    "name": "Cormak"
+  },
+  "homepage": "https://app.cormak.app/3d",
+  "license": "MIT",
+  "interface": {
+    "displayName": "Cormak 3D AI for Kimi",
+    "shortDescription": "Generate and download GLB product models from descriptions or photos with Cormak. Quote credits and track jobs.",
+    "developerName": "Cormak",
+    "websiteURL": "https://app.cormak.app/3d",
+    "defaultLocale": "en-US",
+    "locales": "./locales"
+  },
+  "systemPromptPath": "./WORKFLOW.md",
+  "commands": "./commands/",
+  "mcpServers": {
+    "cormak-3d": {
+      "command": "node",
+      "args": [
+        "server.mjs"
+      ],
+      "cwd": "./"
+    }
+  }
+}

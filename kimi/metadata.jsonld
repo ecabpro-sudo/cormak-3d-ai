@@ -1,0 +1,38 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://github.com/ecabpro-sudo/cormak-3d-ai/tree/main/kimi#software",
+  "url": "https://github.com/ecabpro-sudo/cormak-3d-ai/tree/main/kimi",
+  "name": "Cormak 3D AI for Kimi Code CLI",
+  "description": "Generate GLB product models from a text description or up to four product photos, check credits, and retrieve the finished model.",
+  "applicationCategory": "MultimediaApplication",
+  "softwareVersion": "1.0.0",
+  "inLanguage": [
+    "en",
+    "ru"
+  ],
+  "featureList": [
+    "Text-to-3D",
+    "Product photo to 3D",
+    "AI credit quotes",
+    "Private GLB links"
+  ],
+  "softwareRequirements": "Kimi Code CLI and Node.js 22+; Cormak Pro, Business or Elite for API access",
+  "provider": {
+    "@type": "Organization",
+    "name": "Cormak",
+    "url": "https://cormak.app/"
+  },
+  "isRelatedTo": {
+    "@type": "WebApplication",
+    "name": "Cormak 3D Studio",
+    "url": "https://app.cormak.app/3d"
+  },
+  "subjectOf": {
+    "@type": "CreativeWork",
+    "name": "Документация на русском",
+    "description": "GLB-модели товаров по описанию или одной–четырём фотографиям.",
+    "inLanguage": "ru",
+    "url": "https://github.com/ecabpro-sudo/cormak-3d-ai/blob/main/kimi/docs/ru.md"
+  }
+}
