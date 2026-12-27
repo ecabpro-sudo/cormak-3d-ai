@@ -1,6 +1,6 @@
 {
   "name": "cormak-3d-ai",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Generate and download GLB product models from descriptions or photos with Cormak. Quote credits and track jobs.",
   "keywords": [
     "ai-3d-generation",

@@ -6,7 +6,7 @@
   "name": "Cormak 3D AI for Gemini CLI",
   "description": "Generate GLB product models from a text description or up to four product photos, check credits, and retrieve the finished model.",
   "applicationCategory": "MultimediaApplication",
-  "softwareVersion": "1.0.0",
+  "softwareVersion": "1.0.1",
   "inLanguage": [
     "en",
     "ru"

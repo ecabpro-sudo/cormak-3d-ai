@@ -105,9 +105,15 @@ test('errors expose retry timing and preserve the request ID', async () => {
   await assert.rejects(ambiguous('generate_3d', generation), { code: 'service_unavailable', details: { request_id: requestId } });
 });
 
-test('standalone stdio server initializes and advertises six tools', () => {
-  for (const program of ['./server.mjs', './kimi/server.mjs']) {
-    const proc = spawnSync(process.execPath, [fileURLToPath(new URL(program, import.meta.url))], {
+test('standalone stdio server initializes and advertises six tools, including via a symlink', async t => {
+  const directory = await mkdtemp(join(tmpdir(), 'cormak-stdio-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const primary = fileURLToPath(new URL('./server.mjs', import.meta.url));
+  const kimi = fileURLToPath(new URL('./kimi/server.mjs', import.meta.url));
+  const link = join(directory, 'linked-server.mjs');
+  await symlink(primary, link);
+  for (const program of [primary, kimi, link]) {
+    const proc = spawnSync(process.execPath, [program], {
       encoding: 'utf8',
       input: [
         JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18' } }),

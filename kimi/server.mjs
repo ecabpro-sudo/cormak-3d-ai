@@ -2,7 +2,7 @@ import { constants } from 'node:fs';
 import { open, realpath } from 'node:fs/promises';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
 import { createInterface } from 'node:readline';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 
 const API = 'https://api.cormak.app/v1';
 const UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
@@ -202,7 +202,7 @@ export async function serve({ input = process.stdin, output = process.stdout, ca
     if (method === 'initialize') {
       send({ id, result: {
         protocolVersion: versions.includes(params?.protocolVersion) ? params.protocolVersion : versions[0],
-        serverInfo: { name: 'cormak-3d-ai', version: '1.0.0' }, capabilities: { tools: {} },
+        serverInfo: { name: 'cormak-3d-ai', version: '1.0.1' }, capabilities: { tools: {} },
       } });
     } else if (method === 'ping' || method === 'tools/list') {
       send({ id, result: method === 'ping' ? {} : { tools } });
@@ -225,4 +225,5 @@ export async function serve({ input = process.stdin, output = process.stdout, ca
   }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) await serve();
+const entryFile = process.argv[1] && await realpath(process.argv[1]).catch(() => null);
+if (entryFile === fileURLToPath(import.meta.url)) await serve();
