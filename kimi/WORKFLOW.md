@@ -1,6 +1,6 @@
 # Cormak 3D AI workflow
 
-Apply only when the user asks for Cormak 3D generation. Use the cormak-3d MCP server. Ask the user to configure their Cormak API key securely when authentication is missing.
+Apply only when the user asks for Cormak 3D generation. Use the plugin-cormak-3d-ai:cormak-3d MCP server. Ask the user to configure their Cormak API key securely when authentication is missing.
 
 1. Determine whether the user wants a text-derived object or one based on one to four product photos. Confirm the actual files to upload by their relative names in the configured photo directory. Read only the files selected by the user through the generate_3d tool.
 2. Use list_3d_models as needed. Call quote_3d for the chosen tier and get_3d_credits for the balance and account consent status. Explain the maximum in AI credits. If the available balance is below the maximum, disclose it and stop unless the user confirms the server may use an account discount. If AI consent is required, direct the user to Cormak settings. Ask for explicit permission to spend the quoted maximum and transmit the selected inputs.

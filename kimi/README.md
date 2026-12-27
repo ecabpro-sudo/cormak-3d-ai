@@ -10,7 +10,7 @@ Use Node.js 22 or later and [Kimi Code CLI](https://moonshotai.github.io/kimi-co
 
 ```text
 /plugins install https://github.com/ecabpro-sudo/cormak-3d-ai/tree/main/kimi
-/reload
+/new
 /mcp
 ```
 

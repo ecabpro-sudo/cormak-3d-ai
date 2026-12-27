@@ -10,7 +10,7 @@
 
 ```text
 /plugins install https://github.com/ecabpro-sudo/cormak-3d-ai/tree/main/kimi
-/reload
+/new
 /mcp
 ```
 
